@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikitha Bhuma · Flutter Developer</title>
+<meta name="claude:search" content="A personal portfolio website for a Flutter mobile app developer. Visitors scroll through an introduction, illustrated phone mock-ups of shipped apps, project case studies, work history, skills, education and contact details. Clean white editorial layout with ultramarine accents, like a developer resume site or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, calm, product-minded engineer
+   IDEA: a shipped app's store listing — phones on a clean shelf
+   PICTURE: two hand-built phone screens (healthcare + networking app)
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8; Spectral titles + Inter body
+   LAYOUT: hero with phones, then case studies, timeline, skills, contact band */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceef8);--mut:light-dark(#5b5f6b,#a3a8bd);--ul:light-dark(#1d2bd8,#7d87ff);--line:light-dark(#e6e7ee,#23263a);--card:light-dark(#f7f7fb,#141627);--ulbg:light-dark(#1d2bd8,#1a2170)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 32px}
+a{color:var(--ul)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Spectral,serif;font-weight:600;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}
+nav .links a:hover{color:var(--ul)}
+.cta{background:var(--ul);color:#fff!important;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+@media(max-width:600px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Nikitha Bhuma</a>
+  <div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a></div>
+  <a class="cta" href="#contact">Contact</a>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,76px);line-height:1.02}
+.hero .role{font-size:19px;color:var(--mut);margin:18px 0 26px;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip b{color:var(--ul)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ul);color:var(--ul)}
+.btn.p{background:var(--ul);color:#fff}
+.stage{position:relative;height:540px;display:flex;justify-content:center;align-items:center}
+.stage::before{content:"";position:absolute;inset:8% 4% 4%;border-radius:40px;background:var(--ulbg)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.stage{height:480px}}
+</style>
+<style>
+/* phone mock-ups */
+.phone{position:relative;width:236px;height:480px;border-radius:38px;background:#0b0b10;padding:10px;box-shadow:0 30px 60px -20px rgba(10,14,60,.55),inset 0 0 0 2px #2b2d3a}
+.phone .scr{height:100%;border-radius:29px;overflow:hidden;background:#fff;color:#14110f;font-size:11px;display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:70px;height:18px;border-radius:12px;background:#0b0b10;z-index:2}
+.stage .phone:nth-of-type(1){transform:rotate(-6deg) translate(40px,10px);z-index:1}
+.stage .phone:nth-of-type(2){transform:rotate(5deg) translate(-40px,-12px);z-index:2}
+.stage .phone{animation:float 6s ease-in-out infinite}.stage .phone:nth-of-type(2){animation-delay:-3s}
+@keyframes float{50%{margin-top:-14px}}
+.sb{display:flex;justify-content:space-between;padding:12px 18px 4px;font-weight:600;font-size:10px}
+.ah{padding:10px 16px 12px}.ah small{color:#6b6f7d}.ah h4{margin:2px 0 0;font:700 17px Inter,sans-serif}
+.hc{margin:0 12px 10px;border-radius:16px;padding:14px;background:#1d2bd8;color:#fff}
+.hc .t{font-size:10px;opacity:.8}.hc .v{font-size:15px;font-weight:700;margin:4px 0}.hc .r{display:flex;gap:6px;margin-top:8px}
+.hc .r span{background:rgba(255,255,255,.18);border-radius:8px;padding:4px 8px;font-size:9.5px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 12px 10px}
+.grid4 div{background:#f2f3f9;border-radius:12px;padding:10px;font-weight:600;font-size:10.5px}
+.grid4 i{display:block;width:22px;height:22px;border-radius:7px;margin-bottom:6px;background:#dfe2ff}
+.row{display:flex;align-items:center;gap:8px;margin:0 12px 7px;padding:9px;border-radius:12px;background:#f7f7fb}
+.row i{width:26px;height:26px;border-radius:50%;background:#ffd9cc;flex:none}.row b{display:block;font-size:10.5px}.row small{color:#6b6f7d;font-size:9.5px}
+.tab{margin-top:auto;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #eceef4}
+.tab span{width:18px;height:18px;border-radius:6px;background:#dfe2ff}.tab span:first-child{background:#1d2bd8}
+.bc{margin:4px 12px 12px;border-radius:18px;padding:16px;background:linear-gradient(140deg,#14110f,#2c3250);color:#fff;aspect-ratio:1.6;display:flex;flex-direction:column}
+.bc .av{width:34px;height:34px;border-radius:50%;background:#ffb59c;margin-bottom:auto}
+.bc b{font-size:14px}.bc small{opacity:.75;font-size:9.5px}
+.qr{display:flex;gap:8px;margin:0 12px 10px}.qr div{flex:1;text-align:center;background:#1d2bd8;color:#fff;border-radius:10px;padding:9px;font-weight:600;font-size:10.5px}.qr div+div{background:#f2f3f9;color:#14110f}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+</style>
+<section class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>Flutter developer who ships apps people use.</h1>
+    <p class="role">I build cross-platform mobile apps in Flutter — from hospital patient platforms to professional networking — with clean architecture, smooth UI and secure data handling.</p>
+    <div class="chips">
+      <span class="chip"><b>3.5+ yrs</b> in software</span>
+      <span class="chip"><b>2.5 yrs</b> Flutter</span>
+      <span class="chip">Bengaluru, India</span>
+    </div>
+    <div class="btns"><a class="btn p" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+  </div>
+  <div>
+    <div class="stage">
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>9:41</span><span>●●●</span></div>
+        <div class="ah"><small>Good morning</small><h4>Your gut health</h4></div>
+        <div class="hc"><div class="t">Next appointment</div><div class="v">Gastroenterology</div><div class="t">Thu, 10:30 AM · Clinic 4</div><div class="r"><span>Reschedule</span><span>Directions</span></div></div>
+        <div class="grid4"><div><i></i>Book visit</div><div><i></i>Reports</div><div><i></i>Invoices</div><div><i></i>Reminders</div></div>
+        <div class="row"><i></i><div><b>Medication reminder</b><small>Probiotic · 8:00 PM</small></div></div>
+        <div class="tab"><span></span><span></span><span></span><span></span></div>
+      </div></div>
+      <div class="phone"><div class="notch"></div><div class="scr">
+        <div class="sb"><span>9:41</span><span>●●●</span></div>
+        <div class="ah"><small>My card</small><h4>Connections</h4></div>
+        <div class="bc"><div class="av"></div><b>Your Name</b><small>Product Lead · Company</small></div>
+        <div class="qr"><div>Share card</div><div>Scan QR</div></div>
+        <div class="row"><i style="background:#cfe0ff"></i><div><b>Meeting at 4:00 PM</b><small>Coffee catch-up</small></div></div>
+        <div class="row"><i style="background:#ffe7a8"></i><div><b>New connection</b><small>Card received</small></div></div>
+        <div class="tab"><span></span><span></span><span></span><span></span></div>
+      </div></div>
+    </div>
+    <p class="note" style="text-align:center">Illustrative screens inspired by apps I built.</p>
+  </div>
+</div></section>
+
+<style>
+#work{background:var(--card)}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pc{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column}
+.pc .tag{font-size:13px;font-weight:600;color:var(--ul);margin-bottom:10px}
+.pc h3{font-size:28px;margin-bottom:10px}
+.pc p{color:var(--mut);margin:0 0 18px}
+.pc ul{margin:0 0 20px;padding-left:20px}.pc li{margin-bottom:8px}
+.stack-l{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.stack-l span{font-size:13px;background:var(--card);border-radius:8px;padding:5px 10px;font-weight:500}
+@media(max-width:800px){.proj{grid-template-columns:1fr}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lead">Two production apps I built at Levon Techno Solutions, from first screen to release.</p>
+  <div class="proj">
+    <article class="pc">
+      <div class="tag">Healthcare · Enterprise</div>
+      <h3>Reliance GutAssure</h3>
+      <p>A patient platform for Sir H.N. Reliance Foundation Hospital — appointment booking, medical reports, family profiles and digestive-health education in one app.</p>
+      <ul>
+        <li>Delivered core modules: appointment workflows, medical reports, invoice management and medication reminders.</li>
+        <li>Built engagement features — FAQs, news, events and educational content on digestive health.</li>
+        <li>Implemented secure OTP login, document management and healthcare data-privacy compliance.</li>
+      </ul>
+      <div class="stack-l"><span>Flutter</span><span>Dart</span><span>BLoC</span><span>REST APIs</span><span>Local notifications</span></div>
+    </article>
+    <article class="pc">
+      <div class="tag">Networking · Live on Google Play</div>
+      <h3>KC — Know Connections</h3>
+      <p>A professional networking and contact-management app with digital business-card sharing and meeting scheduling.</p>
+      <ul>
+        <li>Developed and deployed the app to the Google Play Store.</li>
+        <li>Used BLoC state management and REST APIs for real-time data sync and a scalable architecture.</li>
+        <li>Designed responsive UI components that work across phone sizes.</li>
+        <li>Ran releases and version control on Git/GitHub — pull requests, code reviews and conflict resolution.</li>
+      </ul>
+      <div class="stack-l"><span>Flutter</span><span>BLoC</span><span>MVVM</span><span>REST APIs</span><span>Play Store</span></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.tl{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
+.job{position:relative;padding:0 0 36px 32px}
+.job::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ul)}
+.job .when{font-size:14px;font-weight:600;color:var(--ul);white-space:nowrap}
+.job h3{font-size:26px;margin:4px 0 2px}.job .co{color:var(--mut);margin-bottom:12px}
+.job ul{margin:0;padding-left:20px;max-width:70ch}.job li{margin-bottom:6px}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lead">From keeping enterprise systems stable to building mobile products end to end.</p>
+  <div class="tl">
+    <div class="job">
+      <div class="when">June 2024 – Present</div>
+      <h3>Flutter App Developer</h3>
+      <div class="co">Levon Techno Solutions</div>
+      <ul>
+        <li>Build and ship Flutter apps for healthcare and networking clients, including Reliance GutAssure and KC.</li>
+        <li>Own features end to end: UI, BLoC state, API integration, testing and Play Store deployment.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="when">April 2022 – June 2023</div>
+      <h3>Associate Software Engineer</h3>
+      <div class="co">Capgemini Technology Services India</div>
+      <ul>
+        <li>Supported enterprise applications — incidents, database operations and stability for enterprise clients.</li>
+        <li>Managed Oracle DB and MySQL backups, restoration and performance tuning.</li>
+        <li>Migrated applications from HTTP to HTTPS and set up frontend/backend servers on UNIX and Linux using microservices.</li>
+        <li>Wrote documentation for incident, change and problem management.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#skills{background:var(--card)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.sk div{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.sk h3{font-size:21px;margin-bottom:12px}
+.sk p{margin:0;color:var(--mut)}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lead">The toolkit I use to take an app from idea to store.</p>
+  <div class="sk">
+    <div><h3>Mobile</h3><p>Flutter, Dart, Android development, responsive UI, local notifications</p></div>
+    <div><h3>Architecture</h3><p>BLoC state management, MVVM, unit testing, debugging</p></div>
+    <div><h3>Backend & data</h3><p>REST APIs, JSON parsing, Oracle DB, MySQL, UNIX/Linux servers</p></div>
+    <div><h3>Tools & delivery</h3><p>Android Studio, VS Code, Git, GitHub (PRs, branching, reviews), Play Store deployment</p></div>
+    <div><h3>Ways of working</h3><p>Problem solving, time management, clear communication, quick learning</p></div>
+    <div><h3>Languages</h3><p>English (professional), Telugu (native), Kannada (professional)</p></div>
+  </div>
+</div></section>
+
+<style>
+.ed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ed div{border-top:3px solid var(--ul);padding-top:16px}
+.ed h3{font-size:22px;margin-bottom:4px}.ed p{margin:0;color:var(--mut)}
+@media(max-width:760px){.ed{grid-template-columns:1fr}}
+</style>
+<section class="band" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <p class="lead">An engineering foundation with a business lens.</p>
+  <div class="ed">
+    <div><h3>MBA</h3><p>Manipal University Jaipur · 2024–2026<br>CGPA 8.84</p></div>
+    <div><h3>Bachelor of Computer Applications</h3><p>2018–2021</p></div>
+    <div><h3>Pre-University (PCMC)</h3><p>2016–2018</p></div>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--ulbg);color:#fff}
+#contact h2{font-size:clamp(34px,5vw,56px)}
+#contact p{color:rgba(255,255,255,.82);max-width:56ch;margin:0 0 28px}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail .addr{font-size:clamp(18px,2.4vw,24px);font-weight:600;color:#fff;overflow-wrap:anywhere}
+.cp{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#1d2bd8;font:600 15px Inter,sans-serif;cursor:pointer}
+.cp:focus-visible,.btn:focus-visible,.cta:focus-visible{outline:3px solid #ffb59c;outline-offset:3px}
+footer{padding:24px max(5vw,16px);text-align:center;color:var(--mut);font-size:14px}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <h2>Let's build something.</h2>
+  <p>Open to founding and early-stage roles in HealthTech and AI — remote, hybrid or in Bengaluru.</p>
+  <div class="mail">
+    <a class="addr" href="mailto:nikithabhuma.123@gmail.com">nikithabhuma.123@gmail.com</a>
+    <button class="cp" id="cp" type="button">Copy email</button>
+  </div>
+</div></section>
+<footer>© 2026 Nikitha Bhuma · Flutter App Developer · Bengaluru</footer>
+
+<script>{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('nikithabhuma.123@gmail.com');b.textContent='Copied!'}catch(e){b.textContent='Select & copy above'}setTimeout(()=>b.textContent='Copy email',2000)});
+}</script>
+</body>
+</html>
